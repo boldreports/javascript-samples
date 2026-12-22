@@ -12,7 +12,7 @@ export class Sidebar {
         this.element.innerHTML = await this.fetchFile('src/common/sidebar/sidebar.html');
         let toc = this.element.getElementsByClassName('ej-sb-toc')[0];
         toc.addEventListener('mousedown', this.onTocClick.bind(this));
-        let homeElement = this.element.getElementsByClassName('ej-sb-home')[0];
+        let homeElement = this.element.getElementsByClassName('brs-home')[0];
         homeElement.addEventListener('click', this.onHomeBtnClick.bind(this));
         for (let i = 0; i < samples.length; i++) {
             let tocCard = document.createElement('div');
@@ -46,9 +46,6 @@ export class Sidebar {
     }
 
     onTocClick(e) {
-        let reportViewerElement = document.querySelector('.e-reportviewer.e-js');
-        if (reportViewerElement)
-            $(reportViewerElement).boldReportViewer("clearReportCache");
         e.preventDefault();
         let ele = this.closest(e.target, '.ej-sb-toc-card');
         if (ele) {

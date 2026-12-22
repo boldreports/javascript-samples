@@ -1,35 +1,6 @@
-.ej-sidebar-content .ej-sb-home {
-  height: 38px;
-  margin: 14px 10px 8px 28px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  border-radius: 10px;
-  padding: 0 12px;
-  transition: background-color 160ms ease, color 160ms ease;
-  color: var(--neutral-700);
-}
-
-.ej-sidebar-content .ej-sb-home::before {
-  content: '\e915';
-  font-size: 25px;
-  opacity: 0.54;
-  margin-right: 8px;
-}
-
-.ej-sidebar-content .ej-sb-home:hover::before,
-.ej-sidebar-content .ej-sb-home:hover .ej-sb-home-text {
-  color: var(--blue-700);
-  opacity: 1;
-}
-
-.ej-sidebar-content .ej-sb-home .ej-sb-home-text {
-  font-family: "Inter",sans-serif;
-  display: inline-block;
-  vertical-align: text-bottom;
-  font-size: 13px;
-  opacity: 0.87;
-  font-weight: 600;
+.ej-sidebar-content {
+  padding: 12px 8px 16px 8px;
+  box-sizing: border-box;
 }
 
 .ej-sidebar-content .ej-sb-toc {
@@ -37,7 +8,6 @@
 }
 
 .ej-sidebar-content .ej-sb-toc .ej-sb-toc-card {
-  width: 160px;
   margin: 8px 0px;
   text-align: center;
   border: 1px solid var(--neutral-100);
