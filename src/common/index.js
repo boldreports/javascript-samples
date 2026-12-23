@@ -46,6 +46,9 @@ import { EJShape } from '../../build/templates/extensions/report-item-extensions
 import '../../build/templates/extensions/report-item-extensions/pdf.signature.reportitem.css';
 import { EJPDFSignature } from '../../build/templates/extensions/report-item-extensions/pdf.signature.reportitem';
 
+// Shared sample-browser shell (header + sidebar Home + scrollbar): must be the last stylesheet
+import './brs-shell.css';
+
 let barcode = 'EJBarcode';
 let qrBarcode = 'EJQRBarcode';
 window[barcode] = EJBarcode;
@@ -138,8 +141,11 @@ function tocSelection(sampleData) {
 }
 
 
+let renderId = 0;
+
 async function loadTabContent(sampleData) {
-    $('#parentTab li:first-child a').tab('show');
+    const currentRenderId = ++renderId;
+    maincontent.showTab('#demo');
     $('#childtTab li:first-child a').tab('show');
     let childaTab = document.getElementById("childTabContainer");
     let descriptionElement = document.getElementById("ej-description");
@@ -148,6 +154,10 @@ async function loadTabContent(sampleData) {
     let reportRouterPath = sampleData.routerPath ? sampleData.routerPath : sampleData.basePath;
     let html = await fetchFile(`src/controls/${reportRouterPath}/${fileName}.html`);
     let js = await fetchFile(`src/controls/${reportRouterPath}/${fileName}.js`);
+    if (currentRenderId !== renderId) {
+        // A newer navigation started while this sample was loading; let only the latest one render.
+        return;
+    }
     let description = new DOMParser().parseFromString(html, 'text/html').getElementById("description");
     html = getStringWithOutDescription(html, /(\'|\")description/g);
     demo.innerHTML = html;
@@ -171,16 +181,12 @@ function setInnerText(selector, text) {
 }
 function updateSampleDetails(sampleData) {
     let banner = samplesData.banner;
-    setInnerText('.ej-main-body-content .ej-title', sampleData.sampleName);
-    setInnerText('.ej-main-body-content .ej-meta-description', sampleData.metaData.description);
-    const badge = document.querySelector('.ej-main-body-content .ej-category-badge');
-    if (badge) {
-        badge.textContent = sampleData.category ?? 'Report';
-        badge.style.display = sampleData.category ? '' : 'none';
-    }
+    setInnerText('.ej-main-body-content .brs-sample-title', sampleData.sampleName);
+    setInnerText('.ej-main-body-content .brs-sample-desc', sampleData.metaData.description);
+    maincontent.updateNewTabLink(sampleData);
 
     //Banner
-    setInnerText('.ej-main-body-content .header', banner.text);
+    setInnerText('.ej-main-body-content .banner-title', banner.text);
     setInnerText('.ej-main-body-content .cnt-text-1', banner.features[0]);
     setInnerText('.ej-main-body-content .cnt-text-2', banner.features[1]);
     setInnerText('.ej-main-body-content .cnt-text-3', banner.features[2]);
@@ -260,15 +266,15 @@ function updateMetaData(sampleData) {
 }
 
 function updateTab() {
-    let sourceTab = document.querySelector('.ej-nav-item.source-tab');
+    let sourceTab = document.querySelector('.brs-tab[data-tab-target="#source"]');
     //let descTab = document.querySelector('.ej-nav-item.desc-tab');
     if (window.matchMedia('(max-width:850px)').matches) {
-        $('#parentTab li:first-child a').tab('show');
-        sourceTab.classList.add('e-hidden');
+        maincontent.showTab('#demo');
+        sourceTab.hidden = true;
         //descTab.classList.add('e-hidden');
     } else {
-        if (sourceTab.classList.contains('e-hidden')) {
-            sourceTab.classList.remove('e-hidden');
+        if (sourceTab.hidden) {
+            sourceTab.hidden = false;
             //descTab.classList.remove('e-hidden');
         }
     }

@@ -15,6 +15,7 @@ $(function () {
     $("#container").boldReportDesigner({
         // Specifies the URL of the WebAPI service. It will be used for processing the report.
         serviceUrl: window.Globals.DESIGNER_SERVICE_URL,
+        aiAssistSettings: { enable: true },
         // This event will be triggered when the Report Designer widget is created
         create: controlCreate,
         permissionSettings: url.indexOf("demos.boldreports.com") !== -1 ? { dataSource: ej.ReportDesigner.Permission.All & ~ej.ReportDesigner.Permission.Create } : { dataSource: ej.ReportDesigner.Permission.All },

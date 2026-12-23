@@ -69,27 +69,29 @@
         </div>
     </div>
     <div class="ej-body e-hidden">
-        <div class="ej-sb-header">
-            <div class="ej-sb-left-side">
-                <a href="https://www.boldreports.com/" class="ej-sb-logo-link" title="Bold Reports Home">
-                    <img class="ej-sb-logo" src="https://cdn.boldreports.com/website/images/logo/bold-reports-logo.svg" alt="Bold Reports Logo" />
-                </a>
-                <div class="ej-framework-selector">
-                    <h1 class="ej-fw-label">Frameworks</h1>
-                    <div class="ej-fw-pills">
-                        <a data-fw-slug="" class="ej-fw-pill">ASP.NET Core</a>
-                        <a data-fw-slug="blazor" class="ej-fw-pill">Blazor</a>
-                        <a data-fw-slug="angular" class="ej-fw-pill">Angular</a>
-                        <a data-fw-slug="react" class="ej-fw-pill">React</a>
-                        <span class="ej-fw-pill active" aria-current="page">JavaScript</span>
-                    </div>
+        <header class="brs-header">
+            <div class="brs-header-inner">
+                <div class="brs-header-left">
+                    <a class="brs-logo" href="https://www.boldreports.com/" target="_blank" rel="noopener" aria-label="Bold Reports home">
+                        <img src="../../../assets/brand/bold-reports-logo-color.svg" alt="Bold Reports by Syncfusion">
+                    </a>
+                    <nav class="brs-nav" aria-label="Framework selector">
+                        <h1 class="brs-nav-label">Frameworks</h1>
+                        <div class="brs-nav-list">
+                            <a class="brs-nav-link" data-fw-slug="">ASP.NET Core</a>
+                            <a class="brs-nav-link" data-fw-slug="blazor">Blazor</a>
+                            <a class="brs-nav-link" data-fw-slug="angular">Angular</a>
+                            <a class="brs-nav-link" data-fw-slug="react">React</a>
+                            <a class="brs-nav-link is-active" aria-current="page" data-fw-slug="javascript">JavaScript</a>
+                        </div>
+                    </nav>
+                </div>
+                <div class="brs-actions">
+                    <a class="brs-btn brs-btn-outline" href="https://www.boldreports.com/pricing/" target="_blank" rel="noopener">Pricing</a>
+                    <a class="brs-btn brs-btn-primary try-it-free" href="https://www.boldreports.com/register/reports?evaluation=v2" target="_blank" rel="noopener">Try it Free</a>
                 </div>
             </div>
-            <div class="ej-sb-right-side">
-                <a class="ej-sb-button nav-link request-demo" href="https://www.boldreports.com/embedded-reporting/javascript-report-viewer" target="_blank">Product Details</a>
-                <a class="ej-sb-button nav-link try-it-free" href="https://www.boldreports.com/register/reports?evaluation=v2" target="_blank">Try it Free</a>
-            </div>
-        </div>
+        </header>
         <div class="ej-preview-content">
             {{body}}
         </div>

@@ -18,7 +18,7 @@ function hashHandler(newHash, oldHash) {
     let defaultReportPath = defaultSampleData.routerPath ? (defaultSampleData.basePath + '/' + defaultSampleData.routerPath) : defaultSampleData.basePath;
     if (oldHash === undefined) { //initial loading
         if (newHash === '') {
-            hasher.setHash(defaultReportPath);
+            hasher.setHash(defaultReportPath + '/');
             sampleData = defaultSampleData;
         } else {
             let routerData = getRouterData(newHash);
@@ -36,7 +36,7 @@ function hashHandler(newHash, oldHash) {
         }
     }
     if (!sampleData) {
-        hasher.setHash(defaultReportPath);
+        hasher.setHash(defaultReportPath + '/');
     } else {
         updateData(sampleData);
     }

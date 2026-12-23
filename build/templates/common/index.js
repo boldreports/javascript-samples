@@ -9,6 +9,8 @@ import './../../../node_modules/bootstrap/dist/css/bootstrap.min.css';
 
 //common
 import './index.css';
+// Bold Reports website theme: imported after index.css so it overrides the preview chrome
+import './../../../src/common/website-theme.css';
 
 //report-viewer
 import '@boldreports/javascript-reporting-controls/Scripts/v2.0/common/bold.reports.common.min';
@@ -89,25 +91,20 @@ import './../../../node_modules/codemirror/addon/hint/show-hint.css';
 import * as CodeMirror from 'codemirror';
 window['CodeMirror'] = CodeMirror;
 import './../../../src/common/tracking';
+import { appendLeadParamsToAll } from './../../../src/common/lead-params';
+import { applyFrameworkLinks } from './../../../src/common/framework-links';
+
+// Shared sample-browser shell (header): must be the last stylesheet
+import './../../../src/common/brs-shell.css';
 
 $(function() {
-    let homePage = document.getElementById('home_page');
-    if (homePage) {
-        homePage.setAttribute('href', '/javascript/#/');
-    }
+    document.getElementById('home_page').setAttribute('href', '/javascript/#/');
 });
 
 $(function () {
-    const isLocal = !window.location.hostname.includes('boldreports.com');
-    document.querySelectorAll('a.ej-fw-pill[data-fw-slug]').forEach((pill) => {
-        const slug = pill.getAttribute('data-fw-slug') || '';
-        pill.setAttribute(
-            'href',
-            isLocal
-                ? (slug === '' ? '/' : '/' + slug + '.html')
-                : (slug === '' ? '/home/' : '/home/' + slug + '.html')
-        );
-    });
+    appendLeadParamsToAll(document);
+    applyFrameworkLinks(document);
+    window.addEventListener('hashchange', () => applyFrameworkLinks(document));
 });
 
 window.addEventListener('beforeunload', () => {

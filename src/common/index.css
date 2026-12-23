@@ -1,11 +1,12 @@
 @import './variables.css';
 @import './../../node_modules/bootstrap/dist/css/bootstrap.min.css';
-@import './header/header.css';
 @import './main-content/main-content.css';
 @import './sidebar/sidebar.css';
 @import './ej2-buttons.min.css';
 @import './../../node_modules/prismjs/themes/prism-dark.css';
 @import './../../node_modules/@boldreports/javascript-reporting-controls/Content/v2.0/tailwind-light/bold.report-viewer.min.css';
+/* Bold Reports website theme: keep last so it overrides the chrome styles above */
+@import './website-theme.css';
 
 /* loader */
 .splash {
@@ -181,7 +182,7 @@ body {
 .ej-main-parent-content {
   position: absolute;
   left: 0;
-  top: 56px;
+  top: 64px;
   bottom: 0;
   right: 0;
   transition: left 400ms ease;

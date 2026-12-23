@@ -2,13 +2,15 @@
   "customNames": [
     "app",
     "barcode",
+    "brs",
     "northwind",
     "rdlcData",
     "paystub",
     "powerpoint",
     "cmr",
     "infographics",
-    "nda"
+    "nda",
+    "params"
   ],
   "otherPlatforms": {
     "Angular": "angular/#/",

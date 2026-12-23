@@ -3,6 +3,7 @@ import {
 } from './../router';
 import samplesData from './../../controls/samples.json';
 import * as hasher from 'hasher';
+import { bindLeadParamsToLink } from '../lead-params';
 
 export class MainContent {
     constructor(element) {
@@ -11,11 +12,18 @@ export class MainContent {
 
     async init() {
         this.element.innerHTML = await this.fetchFile('src/common/main-content/main-content.html');
-        this.element.getElementsByClassName('ej-nav-new')[0].addEventListener('click', this.onTabBtnClick.bind(this));
-        this.element.getElementsByClassName('ej-nav-prev')[0].addEventListener('click', this.onTabPrev.bind(this));
-        this.element.getElementsByClassName('ej-nav-next')[0].addEventListener('click', this.onTabNext.bind(this));
-        $('a[data-bs-toggle="tab"][href="#demo"]').on('shown.bs.tab', this.resizeReportViewer);
+        this.appendLeadParamsToFooterBanner();
+        this.element.querySelector('[data-sample-nav="prev"]').addEventListener('click', this.onTabPrev.bind(this));
+        this.element.querySelector('[data-sample-nav="next"]').addEventListener('click', this.onTabNext.bind(this));
+        this.element.querySelectorAll('.brs-tab[data-tab-target]').forEach((tab) => {
+            tab.addEventListener('click', () => this.showTab(tab.getAttribute('data-tab-target')));
+        });
         this.element.getElementsByClassName('ej-lp-footer-copyright')[0].textContent = `Copyright © 2001 - ${samplesData.copyrightYear} Syncfusion Inc.`;
+    }
+
+    appendLeadParamsToFooterBanner() {
+        const link = this.element.querySelector('#footer-banner a.banner-cta');
+        bindLeadParamsToLink(link);
     }
 
     async fetchFile(path) {
@@ -37,12 +45,29 @@ export class MainContent {
         if (reportViewerElement) $(reportViewerElement).trigger('resize');
     }
 
-    onTabBtnClick() {
-        let samples = samplesData.samples
-        let routerData = getRouterData(hasher.getHash());
-        const sampleData = samples.filter((sample) => sample.routerPath === routerData.reportRouterPath && sample.basePath === routerData.reportBasePath)[0];
+    showTab(target) {
+        let wasActive = false;
+        this.element.querySelectorAll('.brs-tab[data-tab-target]').forEach((tab) => {
+            const isActive = tab.getAttribute('data-tab-target') === target;
+            if (isActive) {
+                wasActive = tab.classList.contains('is-active');
+            }
+            tab.classList.toggle('is-active', isActive);
+            tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        this.element.querySelectorAll('#parentTabContent > .tab-pane').forEach((pane) => {
+            const isActive = '#' + pane.id === target;
+            pane.classList.toggle('active', isActive);
+            pane.classList.toggle('show', isActive);
+        });
+        if (target === '#demo' && !wasActive) {
+            this.resizeReportViewer();
+        }
+    }
+
+    updateNewTabLink(sampleData) {
         const reportPath = sampleData.routerPath ? (sampleData.basePath + '/' + sampleData.routerPath) : sampleData.basePath;
-        window.open(`${location.href.split('#')[0]}${reportPath}/preview/`, '_blank', 'noreferrer');
+        this.element.querySelector('[data-sample-nav="new"]').setAttribute('href', `${location.href.split('#')[0]}${reportPath}/preview/`);
     }
 
     onTabPrev() {
@@ -50,7 +75,7 @@ export class MainContent {
         let samples = samplesData.samples;
         const curRouterData = this.getCurRouterData();
         const curRouterIndex = curRouterData.curIndex;
-        const sampleData = curRouterData.isFirst ? samples[data.samples.length - 1] : samples[curRouterIndex - 1];
+        const sampleData = curRouterData.isFirst ? samples[samples.length - 1] : samples[curRouterIndex - 1];
         const reportPath = sampleData.routerPath ? (sampleData.basePath + '/' + sampleData.routerPath) : sampleData.basePath;
         hasher.setHash(reportPath + "/");
     }
